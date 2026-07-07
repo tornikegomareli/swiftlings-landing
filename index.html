@@ -130,12 +130,8 @@
     padding: 14px 20px;
     margin-top: 8px;
     background: var(--panel-bg);
-    display: flex;
-    align-items: baseline;
-    gap: 1.5ch;
     font-size: 15px;
     max-width: calc(100% - 40px);
-    overflow-x: auto;
   }
   .install-cmd .panel-label {
     position: absolute;
@@ -146,6 +142,12 @@
     color: var(--cyan);
     font-size: 12px;
     font-weight: 500;
+  }
+  .install-cmd-row {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5ch;
+    overflow-x: auto;
   }
   .install-cmd .prompt { color: var(--text-dim); }
   .install-cmd .cmd { color: var(--text-primary); white-space: pre; }
@@ -354,9 +356,11 @@
 
     <div class="install-cmd" id="install">
       <span class="panel-label">install</span>
-      <span class="prompt">$</span>
-      <span class="cmd">brew install swiftlings &amp;&amp; swiftlings init</span>
-      <span class="cursor" aria-hidden="true"></span>
+      <div class="install-cmd-row">
+        <span class="prompt">$</span>
+        <span class="cmd">brew install swiftlings &amp;&amp; swiftlings init</span>
+        <span class="cursor" aria-hidden="true"></span>
+      </div>
     </div>
     <div class="install-note">macOS &amp; Linux · requires Swift 5.9+</div>
   </header>
